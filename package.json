@@ -1,0 +1,10 @@
+{
+  "name": "vps-cost-per-spec-compare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare VPS and dedicated server plans by price per vCPU, per GB of RAM, per 100 GB of disk and per year, with Markdown and CSV export",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

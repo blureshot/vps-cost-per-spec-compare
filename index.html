@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS and Dedicated Server Cost per Spec Calculator</title>
+<meta name="description" content="Compare VPS and dedicated server plans by price per vCPU, per GB of RAM, per 100 GB of disk, per TB of traffic and per year. Sortable table, CSV import, Markdown and CSV export. Runs in the browser.">
+<link rel="canonical" href="https://blureshot.github.io/vps-cost-per-spec-compare/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f766e'/%3E%3Crect x='3' y='4' width='10' height='3' rx='1' fill='%23fff'/%3E%3Crect x='3' y='9' width='10' height='3' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Server plan cost per spec calculator</h1>
+  <p class="lead">Add the VPS or dedicated server plans you are choosing between: price, billing period, vCPU, RAM, disk, traffic and location. The table shows what each plan costs per vCPU, per GB of RAM, per 100 GB of disk, per TB of traffic and per year, marks the lowest value in each column and sorts by any of them. Nothing is sent anywhere: the math runs in your browser.</p>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="bar">
+      <h2>Plans</h2>
+      <label class="inline">Currency
+        <select id="cur">
+          <option value="$">$</option><option value="€">€</option><option value="£">£</option>
+          <option value="¥">¥</option><option value="">none</option>
+        </select>
+      </label>
+    </div>
+    <div id="plans" class="plans"></div>
+    <div class="actions">
+      <button type="button" id="add">Add plan</button>
+      <label class="file ghost">Import CSV<input type="file" id="file" accept=".csv,text/csv,text/plain"></label>
+      <button type="button" id="clear" class="ghost">Clear all</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div class="bar">
+      <h2>Comparison</h2>
+      <div class="actions">
+        <button type="button" id="md">Download Markdown</button>
+        <button type="button" id="csv">Download CSV</button>
+        <button type="button" id="link" class="ghost">Copy link</button>
+      </div>
+    </div>
+    <p class="hint">Click a column header to sort. The lowest value in each cost column is highlighted.</p>
+    <div class="scroll"><table id="result"><thead></thead><tbody></tbody></table></div>
+    <p class="empty" id="empty">Enter at least a price for one plan.</p>
+  </section>
+</main>
+
+<section class="notes">
+  <h2>How the numbers are worked out</h2>
+  <ul>
+    <li><b>Per month</b> = price / months in the billing period (1, 3, 6, 12, 24 or 36).</li>
+    <li><b>Per vCPU</b>, <b>per GB RAM</b>, <b>per 100 GB disk</b> and <b>per TB traffic</b> divide the whole monthly price by one resource. Each one answers the question "what does one unit cost if this is the resource I need most", so compare plans column by column, not by adding the columns up.</li>
+    <li><b>First year</b> = 12 months + setup fee. <b>Per year after</b> = 12 months without the setup fee.</li>
+    <li>Leave traffic empty or type <code>unmetered</code> for plans without a transfer cap; they get no per TB figure.</li>
+    <li>A vCPU on one host is not always equal to a vCPU on another (dedicated cores, shared threads, CPU generation), and NVMe, SSD and HDD disks differ a lot in speed. The table compares prices, not performance.</li>
+  </ul>
+  <h2>CSV import</h2>
+  <p>A header row is required. Recognized columns: <code>name</code>, <code>price</code>, <code>period</code> (monthly, quarterly, yearly, ...), <code>setup</code>, <code>vcpu</code> or <code>cpu</code>, <code>ram</code>, <code>disk</code>, <code>disk_type</code>, <code>traffic</code> (TB per month), <code>location</code>. Comma, semicolon and tab separators work. The CSV this page exports can be imported back.</p>
+  <p class="src">Source code and tests: <a href="https://github.com/blureshot/vps-cost-per-spec-compare">github.com/blureshot/vps-cost-per-spec-compare</a> (MIT).</p>
+  <p class="src">To compare dedicated servers across many countries by CPU, RAM, storage and price, see <a class="cta" href="https://valebyte.com/?utm_source=github&amp;utm_campaign=vps-spec-compare">Valebyte</a>.</p>
+</section>
+
+<script src="compare.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
