@@ -125,7 +125,10 @@
   $("plans").addEventListener("change", function (e) {
     var t = e.target;
     if (t.dataset.f === undefined) return;
-    state.plans[+t.dataset.i][t.dataset.f] = t.value;
+    var plan = state.plans[+t.dataset.i];
+    // "input" already stored typed values; redrawing again on blur would swap the table under a pending click
+    if (plan[t.dataset.f] === t.value) return;
+    plan[t.dataset.f] = t.value;
     drawTable();
   });
   $("plans").addEventListener("click", function (e) {
