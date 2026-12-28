@@ -1,5 +1,7 @@
 # vps-cost-per-spec-compare
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/vps-cost-per-spec-compare)
+
 A calculator for comparing VPS and dedicated server plans on price per unit of what you actually need. Add any number of plans with their price, billing period, setup fee, vCPU, RAM, disk, disk type, traffic and location. The page works out for each plan:
 
 - price per month, whatever the billing period
