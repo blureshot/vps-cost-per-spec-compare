@@ -81,6 +81,15 @@ node bin/vps-compare.js --help
 
 `vps-compare --help` lists every option.
 
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/vps-cost-per-spec-compare examples/plans.csv
+docker run --rm -v "$PWD:/data:ro" ghcr.io/blureshot/vps-cost-per-spec-compare /data/plans.csv --format md
+```
+
 ## Tests
 
 ```
