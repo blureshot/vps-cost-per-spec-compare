@@ -60,6 +60,27 @@ const rows = C.computeAll([
 console.log(C.toMarkdown(C.sortRows(rows, "perGbRam", "asc"), "$"));
 ```
 
+## Command line
+
+Node 18 or newer, no dependencies. Install with Homebrew:
+
+```sh
+brew install blureshot/tap/vps-cost-per-spec-compare
+vps-compare examples/plans.csv --currency $
+vps-compare examples/plans.csv --sort perGbRam --format md
+vps-compare plans.csv --format csv > priced.csv
+```
+
+Or run it from a clone:
+
+```sh
+git clone https://github.com/blureshot/vps-cost-per-spec-compare
+cd vps-cost-per-spec-compare
+node bin/vps-compare.js --help
+```
+
+`vps-compare --help` lists every option.
+
 ## Tests
 
 ```

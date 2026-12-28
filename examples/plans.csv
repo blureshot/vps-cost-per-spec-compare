@@ -1,0 +1,4 @@
+name,price,period,setup,vcpu,ram,disk,disk_type,traffic,location
+Plan A,6,monthly,0,2,4,80,NVMe,20,Frankfurt
+Plan B,60,yearly,0,2,2,40,SSD,,Amsterdam
+Plan C,45,quarterly,10,4,8,160,NVMe,32,Paris

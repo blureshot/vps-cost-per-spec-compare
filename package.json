@@ -4,6 +4,13 @@
   "private": true,
   "description": "Compare VPS and dedicated server plans by price per vCPU, per GB of RAM, per 100 GB of disk and per year, with Markdown and CSV export",
   "license": "MIT",
+  "bin": {
+    "vps-compare": "bin/vps-compare.js"
+  },
+  "main": "compare.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test test/*.test.js"
   }
